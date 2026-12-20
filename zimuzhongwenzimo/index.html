@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>字幕中文字摹在线中三区免费版_在线字幕校对工具_中文字幕编辑</title>
+<meta name="description" content="字幕中文字摹在线中三区免费版，提供在线字幕校对、时间轴调整、中文字幕编辑与导出，浏览器即可使用，支持多语种字幕整理与团队协作。">
+<meta name="keywords" content="字幕中文字摹在线中三区免费版,在线字幕校对,字幕编辑工具,中文字幕制作">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="字幕中文字摹在线中三区免费版 | 在线字幕校对与编辑">
+<meta property="og:description" content="浏览器端在线字幕校对与中文字幕编辑工具，三区并行处理，免费版即可完成导出。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#1f6feb;
+  --brand-deep:#0f4bb0;
+  --brand-soft:#e8f1ff;
+  --accent:#00b3a4;
+  --ink:#0f1b2d;
+  --ink-2:#3d4b60;
+  --line:#dfe6f0;
+  --bg:#f6f9fd;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 8px 28px rgba(15,27,45,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.55vw + 14px,17px);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-deep);text-decoration:none}
+a:hover,a:focus-visible{color:var(--accent);text-decoration:underline}
+:focus-visible{outline:3px solid #ffb703;outline-offset:2px;border-radius:6px}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em}
+h2{font-size:clamp(1.4rem,2.2vw,2rem)}
+h3{font-size:clamp(1.08rem,1.2vw,1.28rem)}
+p{margin:0 0 1em}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.02rem;letter-spacing:.2px;color:var(--ink)}
+.logo:hover{text-decoration:none;color:var(--brand-deep)}
+.logo-mark{
+  width:38px;height:38px;flex:0 0 38px;border-radius:11px;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  color:#fff;display:grid;place-items:center;font-size:.92rem;font-weight:800;
+}
+.nav-toggle{
+  display:none;border:1px solid var(--line);background:#fff;color:var(--ink);
+  border-radius:10px;padding:.45rem .75rem;font-size:.95rem;cursor:pointer;
+}
+.nav-menu{display:flex;align-items:center;gap:.35rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.nav-menu a{
+  display:block;padding:.45rem .7rem;border-radius:9px;color:var(--ink-2);
+  font-size:.94rem;font-weight:600;transition:.2s;
+}
+.nav-menu a:hover,.nav-menu a:focus-visible{background:var(--brand-soft);color:var(--brand-deep);text-decoration:none}
+.nav-menu a[aria-current="true"]{background:var(--brand);color:#fff}
+
+/* Hero */
+.hero{
+  background:
+    radial-gradient(900px 420px at 12% -10%,#d9e8ff 0%,transparent 60%),
+    radial-gradient(700px 380px at 92% 8%,#ccf5f0 0%,transparent 58%),
+    var(--bg);
+  padding:clamp(2rem,5vw,3.6rem) 0 clamp(1.8rem,4vw,3rem);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,3vw,3rem);align-items:center}
+.badge{
+  display:inline-block;background:var(--brand-soft);color:var(--brand-deep);
+  border:1px solid #c9dcff;border-radius:999px;padding:.25rem .8rem;font-size:.82rem;font-weight:700;margin-bottom:.9rem;
+}
+.hero h1{font-size:clamp(1.75rem,3.4vw,2.7rem);letter-spacing:-.5px;margin-bottom:.7rem}
+.hero h1 em{font-style:normal;color:var(--brand-deep);background:linear-gradient(transparent 68%,#bfe4ff 68%)}
+.hero-sub{color:var(--ink-2);font-size:1.02rem;max-width:56ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.72rem 1.3rem;border-radius:11px;font-weight:700;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:.2s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 18px rgba(31,111,235,.28)}
+.btn-primary:hover{background:var(--brand-deep);color:#fff;text-decoration:none;transform:translateY(-2px)}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand-deep);text-decoration:none}
+.hero-figure{
+  background:#fff;border:1px solid var(--line);border-radius:18px;padding:.7rem;box-shadow:var(--shadow);
+  transform:rotate(-.6deg);
+}
+.hero-figure img{border-radius:12px}
+.hero-figure figcaption{font-size:.82rem;color:var(--ink-2);padding:.55rem .4rem .1rem;text-align:center}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.4rem;margin-top:1.5rem}
+.hero-stats div{min-width:96px}
+.hero-stats strong{display:block;font-size:1.35rem;color:var(--brand-deep);line-height:1.2}
+.hero-stats span{font-size:.84rem;color:var(--ink-2)}
+
+/* Sections */
+section{padding:clamp(2.2rem,4.6vw,3.8rem) 0}
+.section-head{max-width:70ch;margin-bottom:1.6rem}
+.section-head p{color:var(--ink-2);margin-bottom:0}
+.eyebrow{font-size:.8rem;font-weight:800;letter-spacing:.14em;color:var(--accent);text-transform:uppercase;margin-bottom:.4rem}
+
+.grid{display:grid;gap:1.1rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.25rem;transition:transform .22s ease,box-shadow .22s ease,border-color .22s;
+}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#bcd6ff}
+.card h3{margin-bottom:.4rem}
+.card p:last-child{margin-bottom:0}
+.card .k{font-size:.78rem;font-weight:800;color:var(--brand);letter-spacing:.08em;margin-bottom:.35rem}
+
+.card-media{overflow:hidden;border-radius:12px;margin:-.35rem -.35rem 1rem}
+.card-media img{aspect-ratio:16/10;object-fit:cover;transition:transform .4s ease}
+.card:hover .card-media img{transform:scale(1.05)}
+
+/* Tabs / filter */
+.toolbar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;margin-bottom:1.2rem}
+.filter-group{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;
+  padding:.38rem .95rem;font-size:.88rem;font-weight:600;cursor:pointer;transition:.2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-deep)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-box{display:flex;gap:.5rem;align-items:center;background:#fff;border:1px solid var(--line);border-radius:11px;padding:.35rem .5rem .35rem .8rem}
+.search-box input{border:0;outline:0;font-size:.92rem;min-width:170px;background:transparent;color:var(--ink);font-family:inherit}
+.search-box button{border:0;background:var(--brand);color:#fff;border-radius:8px;padding:.4rem .85rem;font-weight:700;cursor:pointer;font-size:.86rem}
+.search-box button:hover{background:var(--brand-deep)}
+.empty-tip{display:none;padding:1.2rem;border:1px dashed #b9c9e4;border-radius:12px;color:var(--ink-2);background:#fff;text-align:center}
+.empty-tip.show{display:block}
+
+/* Subtitle preview */
+.preview{
+  background:#0f1b2d;color:#e8f1ff;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);
+  border:1px solid #1d2f47;
+}
+.preview-bar{display:flex;gap:.4rem;align-items:center;padding:.7rem 1rem;background:#152438;border-bottom:1px solid #23374f}
+.dot{width:11px;height:11px;border-radius:50%;background:#41577a}
+.dot:nth-child(1){background:#ff6b6b}.dot:nth-child(2){background:#ffd166}.dot:nth-child(3){background:#4ecb8d}
+.preview-bar span{margin-left:.5rem;font-size:.82rem;color:#9db4d2}
+.preview-body{padding:1.1rem 1.2rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem;line-height:1.9}
+.preview-body .t{color:#7fd6ff}
+.preview-line{display:block;padding:.35rem .5rem;border-radius:8px;transition:.25s;cursor:pointer}
+.preview-line:hover{background:#1b2c44}
+.preview-line.active{background:#1f3a5c;color:#fff}
+.preview-line.active .t{color:#ffd166}
+
+/* Area tabs (三区) */
+.zone-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.zone-panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem}
+.zone-panel[hidden]{display:none}
+
+/* Reviews */
+.review{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.15rem;display:flex;flex-direction:column;gap:.7rem}
+.review-top{display:flex;gap:.75rem;align-items:center}
+.avatar{width:44px;height:44px;border-radius:50%;flex:0 0 44px;object-fit:cover}
+.review-name{font-weight:700;font-size:.95rem}
+.review-meta{font-size:.8rem;color:var(--ink-2)}
+.review-body{font-size:.94rem;color:var(--ink-2)}
+.review-actions{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:.2rem}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.3rem .8rem;
+  font-size:.82rem;font-weight:600;color:var(--ink-2);cursor:pointer;transition:.2s;
+}
+.mini-btn:hover{border-color:var(--brand);color:var(--brand-deep)}
+.mini-btn.liked{background:#fff0f2;border-color:#ffb3c1;color:#c9184a}
+.mini-btn.saved{background:#eaf7f4;border-color:#9fe0d6;color:#0b7a6e}
+.mini-btn.copied{background:#eef4ff;border-color:#b4cdfa;color:var(--brand-deep)}
+
+/* FAQ */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.7rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:#fff;border:0;cursor:pointer;padding:1rem 1.1rem;
+  font-size:.98rem;font-weight:700;color:var(--ink);display:flex;justify-content:space-between;gap:1rem;align-items:center;font-family:inherit;
+}
+.faq-q:hover{background:#f4f8ff}
+.faq-q .plus{color:var(--brand);font-size:1.15rem;transition:transform .25s}
+.faq-q[aria-expanded="true"] .plus{transform:rotate(45deg)}
+.faq-a{padding:0 1.1rem 1rem;color:var(--ink-2);font-size:.94rem;display:none}
+.faq-a.open{display:block}
+
+/* Footer */
+.site-footer{background:#0f1b2d;color:#c3d3e8;padding:clamp(2rem,4vw,3rem) 0 1.4rem;margin-top:1rem}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.7rem}
+.site-footer a{color:#cfe0f6}
+.site-footer a:hover{color:#fff}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+.footer-grid ul{list-style:none;padding:0;margin:0}
+.footer-grid li{margin-bottom:.4rem;font-size:.9rem}
+.footer-bottom{border-top:1px solid #22364e;margin-top:1.8rem;padding-top:1rem;font-size:.82rem;color:#8fa6c2;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
+
+/* Toast + back to top */
+.toast{
+  position:fixed;left:50%;bottom:88px;transform:translate(-50%,20px);
+  background:#0f1b2d;color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.9rem;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s;z-index:90;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.back-top{
+  position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 8px 20px rgba(31,111,235,.35);display:grid;place-items:center;
+  opacity:0;pointer-events:none;transition:.3s;z-index:80;
+}
+.back-top.show{opacity:1;pointer-events:auto}
+.back-top:hover{background:var(--brand-deep)}
+
+/* Modal */
+.modal-mask{
+  position:fixed;inset:0;background:rgba(15,27,45,.55);display:none;place-items:center;z-index:100;padding:1rem;
+}
+.modal-mask.show{display:grid}
+.modal{
+  background:#fff;border-radius:16px;max-width:460px;width:100%;padding:1.4rem;box-shadow:var(--shadow);
+  animation:pop .22s ease;
+}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+.modal h3{margin-bottom:.5rem}
+.modal p{font-size:.92rem;color:var(--ink-2)}
+.modal-actions{display:flex;gap:.6rem;justify-content:flex-end;margin-top:1rem}
+
+/* Media queries */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-figure{transform:none;order:-1}
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .nav-menu{
+    position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;
+    background:#fff;border-bottom:1px solid var(--line);padding:.5rem .8rem;
+    display:none;box-shadow:0 12px 24px rgba(15,27,45,.08);
+  }
+  .nav-menu.open{display:flex}
+  .nav-menu a{padding:.7rem .6rem}
+  .grid-3,.grid-2,.grid-4{grid-template-columns:1fr}
+  .hero-stats{gap:1rem}
+  .toolbar{flex-direction:column;align-items:stretch}
+  .search-box input{min-width:0;flex:1;width:100%}
+  .footer-grid{grid-template-columns:1fr}
+  body{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"字幕中文字摹在线中三区免费版",
+  "url":"https://example.com/",
+  "description":"字幕中文字摹在线中三区免费版，在线字幕校对、时间轴调整、中文字幕编辑与导出一站式工具。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"字幕中文字摹在线中三区免费版",
+    "foundingDate":"2021"
+  },
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://example.com/?s={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top">
+      <span class="logo-mark" aria-hidden="true">字</span>
+      <span>字幕中文字摹在线中三区免费版</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu">菜单 ☰</button>
+    <nav aria-label="主导航">
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#feature" data-nav>功能</a></li>
+        <li><a href="#zone" data-nav>三区</a></li>
+        <li><a href="#cases" data-nav>场景</a></li>
+        <li><a href="#workflow" data-nav>流程</a></li>
+        <li><a href="#review" data-nav>口碑</a></li>
+        <li><a href="#faq" data-nav>问答</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge">浏览器即开即用 · 免费版可用</span>
+        <h1 id="heroTitle">字幕中文字摹在线中三区免费版：让每一帧字幕都<em>对得上时间</em></h1>
+        <p class="hero-sub">
+          这套在线字幕校对工具把“摹写、校对、压制”三道工序收进同一个浏览器标签页。打开网页，拖入 SRT 或 VTT 文件，
+          三块独立工作区同时待命：一区做逐句摹写，二区做时间轴校准，三区做双语与样式检查。
+          字幕中文字摹在线中三区免费版无需安装插件，配合云端草稿，换一台电脑也能接着改。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#zone">查看三区工作台</a>
+          <a class="btn btn-ghost" href="#workflow">了解校对流程</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>3 区</strong><span>并行工作位</span></div>
+          <div><strong>12 种</strong><span>字幕格式互转</span></div>
+          <div><strong>0.3 秒</strong><span>时间轴实时重算</span></div>
+          <div><strong>免费</strong><span>基础功能不设门槛</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=900&q=70"
+             alt="编辑器界面上正在校对中文字幕时间轴的工作画面" width="900" height="600" loading="eager">
+        <figcaption>三区工作台示意：左侧逐句摹写，右侧时间轴与样式面板</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="feature" aria-labelledby="featureTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">核心能力</div>
+        <h2 id="featureTitle">为什么选择字幕中文字摹在线中三区免费版</h2>
+        <p>做字幕最耗时间的从来不是打字，而是“一句一句对停顿、一层一层查格式”。这套工具把这些重复劳动拆成可批量处理的动作，让人把精力留给语气和断句。</p>
+      </div>
+
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="k">01 摹写区</div>
+          <h3>逐句摹写，节奏可控</h3>
+          <p>播放时字幕行自动跟随高亮，敲入即可生成新行；支持按音频波形吸附切点，长句自动拆分为两行并保留语义停顿，避免出现“一句话横跨三秒”的观感问题。</p>
+        </article>
+        <article class="card">
+          <div class="k">02 校对区</div>
+          <h3>时间轴误差一键重排</h3>
+          <p>选中任意一段，输入目标时长，工具会按语速比例重新分配每条字幕的入点与出点，同时保留最小间隙，杜绝字幕叠字。误差统计面板会用毫秒列出偏移最大的十行。</p>
+        </article>
+        <article class="card">
+          <div class="k">03 样式区</div>
+          <h3>字号、边距与描边统一</h3>
+          <p>预设横向、竖屏与投影三种样式方案，可批量套用到整份文件。中文字幕校对时常用的全角标点检查、英文大小写检查也在这一区完成，一次运行即可生成修改清单。</p>
+        </article>
+        <article class="card">
+          <div class="k">04 双语对照</div>
+          <h3>中英上下行同屏</h3>
+          <p>把原文与译文放进对照视图，逐行确认用词是否统一，术语表干预后可全局替换。翻译段落过长的行会被标记，提示拆分为两行字幕，阅读负担明显下降。</p>
+        </article>
+        <article class="card">
+          <div class="k">05 团队协作</div>
+          <h3>批注、指派与版本记录</h3>
+          <p>每一行字幕都可以挂批注，指派给具体成员；修改历史按时间排列，随时回退到某个版本。导出的修改记录可直接贴进审片文档，省掉反复截图沟通。</p>
+        </article>
+        <article class="card">
+          <div class="k">06 格式互通</div>
+          <h3>SRT、VTT、ASS 互转</h3>
+          <p>常见字幕格式双向转换，保留样式标签与时间码精度。导入后自动检测编码，遇到容易出现乱码的旧文件会提示转成 UTF-8，避免大段文字变成方块。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="zone" aria-labelledby="zoneTitle" style="background:#eef4ff;border-block:1px solid #dce7fb">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">工作台</div>
+        <h2 id="zoneTitle">三区并行：摹写区、校对区、样式区</h2>
+        <p>三块区域不是三个页面，而是同一份字幕文件的三种视角。你在任意一区改一行，另外两区会同步刷新，拖拽时间码时预览字幕立刻跟着走。</p>
+      </div>
+
+      <div class="zone-tabs" role="tablist" aria-label="三区切换">
+        <button class="chip" role="tab" aria-pressed="true" data-zone="z1" id="tab-z1">一区 · 摹写</button>
+        <button class="chip" role="tab" aria-pressed="false" data-zone="z2" id="tab-z2">二区 · 校对</button>
+        <button class="chip" role="tab" aria-pressed="false" data-zone="z3" id="tab-z3">三区 · 样式</button>
+      </div>
+
+      <div class="grid grid-2" style="align-items:start">
+        <div>
+          <div class="zone-panel" id="z1" role="tabpanel" aria-labelledby="tab-z1">
+            <h3>一区 · 摹写</h3>
+            <p>把声音转成可编辑的文字行。工具在播放过程中自动记录切点，句尾留出约 200 毫秒的呼吸空间，让观众的眼睛有落点。</p>
+            <p>摹写时建议每行不超过 16 个汉字，超过会自动分段。遇到叠词重复或口头禅，可以先保留原样，交给二区做统一删改。</p>
+          </div>
+          <div class="zone-panel" id="z2" role="tabpanel" aria-labelledby="tab-z2" hidden>
+            <h3>二区 · 校对</h3>
+            <p>校对区处理的是“对齐”和“规范”。时间轴可以整段平移，也可以按语速拉伸；标点、数字、专有名词的规则集中放在这里，一次检查覆盖整份文件。</p>
+            <p>统计面板会给出每千字的修改条数，方便判断当前的校对强度是否合理，避免过度修改破坏原本的表达。</p>
+          </div>
+          <div class="zone-panel" id="z3" role="tabpanel" aria-labelledby="tab-z3" hidden>
+            <h3>三区 · 样式</h3>
+            <p>样式区决定字幕“看起来怎么样”。字号、行距、边距、描边、阴影都能批量设置，方案可保存复用，下一部片子直接套用。</p>
+            <p>常见做法是准备两套方案：一套给横屏正片，一套给竖屏短视频。切换方案时，安全区参考线会同步更新，帮助避免字幕被界面元素遮挡。</p>
+          </div>
+        </div>
+
+        <div class="preview" aria-label="字幕时间轴预览示例">
+          <div class="preview-bar">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span>字幕中文字摹在线中三区免费版 · 时间轴预览</span>
+          </div>
+          <div class="preview-body" id="previewBody">
+            <span class="preview-line" data-line><span class="t">00:00:01,200 → 00:00:03,480</span><br>冬天的风从走廊尽头吹过来</span>
+            <span class="preview-line" data-line><span class="t">00:00:03,500 → 00:00:05,960</span><br>把窗台上的纸页翻得哗哗响</span>
+            <span class="preview-line" data-line><span class="t">00:00:06,000 → 00:00:08,320</span><br>她说，这样的声音最好听懂</span>
+            <span class="preview-line" data-line><span class="t">00:00:08,360 → 00:00:10,700</span><br>于是我把每一句都认真摹了下来</span>
+          </div>
+        </div>
+      </div>
+
+      <p style="margin-top:1.2rem;color:var(--ink-2);font-size:.92rem">点击上方任意字幕行可切换高亮状态，体验校对区逐行确认的感觉。</p>
+    </div>
+  </section>
+
+  <section id="cases" aria-labelledby="casesTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">适用场景</div>
+        <h2 id="casesTitle">这些场景里，在线字幕校对最见功夫</h2>
+        <p>无论是课程录制、访谈剪辑还是短视频搬运，只要涉及中文字幕，就绕不开准确与效率之间的取舍。下面四类场景是这套工具被使用最多的方向。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-group" role="group" aria-label="场景筛选">
+          <button class="chip" data-tag="all" aria-pressed="true">全部场景</button>
+          <button class="chip" data-tag="课" aria-pressed="false">课程</button>
+          <button class="chip" data-tag="访" aria-pressed="false">访谈</button>
+          <button class="chip" data-tag="短" aria-pressed="false">短视频</button>
+          <button class="chip" data-tag="影" aria-pressed="false">影视</button>
+        </div>
+        <div class="search-box">
+          <input type="search" id="caseSearch" placeholder="搜索场景关键词，如 课程 / 访谈" aria-label="搜索场景">
+          <button type="button" id="caseSearchBtn">搜索</button>
+        </div>
+      </div>
+
+      <div class="grid grid-4" id="caseGrid">
+        <article class="card case-card" data-tags="课" data-title="线上课程中文字幕校对">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=700&q=70"
+                 alt="讲师录制线上课程并在屏幕前整理中文字幕" width="700" height="437" loading="lazy">
+          </div>
+          <h3>线上课程中文字幕校对</h3>
+          <p>知识点密集的课程字幕最容易出现术语前后不一致。用术语表锁定关键词，再让二区做整份检查，学生看回放时不会因为字幕跳戏。</p>
+        </article>
+        <article class="card case-card" data-tags="访" data-title="长访谈的分段摹写">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1485579149621-3123dd979885?auto=format&fit=crop&w=700&q=70"
+                 alt="访谈现场录音设备与对话场景，用于制作长片字幕" width="700" height="437" loading="lazy">
+          </div>
+          <h3>长访谈的分段摹写</h3>
+          <p>动辄两小时的访谈，先按话题切成若干段，再分给不同的人摹写。合并时时间轴不会互相覆盖，这一点比离线工具省事得多。</p>
+        </article>
+        <article class="card case-card" data-tags="短" data-title="竖屏短视频字幕样式">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1611162616475-46b635cb6868?auto=format&fit=crop&w=700&q=70"
+                 alt="手机竖屏拍摄短视频时的画面与中文字幕样式预设" width="700" height="437" loading="lazy">
+          </div>
+          <h3>竖屏短视频字幕样式</h3>
+          <p>竖屏的安全区更窄，字幕方案需要更小的字号和更大的行距。样式区可以为竖屏单独建方案，字幕不会被按钮和进度条挡住。</p>
+        </article>
+        <article class="card case-card" data-tags="影" data-title="影视片段双语字幕">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=700&q=70"
+                 alt="电影放映厅内的银幕画面，用于双语中文字幕制作" width="700" height="437" loading="lazy">
+          </div>
+          <h3>影视片段双语字幕</h3>
+          <p>对白密集的桥段常常一行塞不下两种语言。对照视图会把超长行标红，提示拆成上下两行，确保观众有时间读完译文。</p>
+        </article>
+      </div>
+      <div class="empty-tip" id="emptyTip">没有找到匹配的场景，试试换一个关键词，例如「课程」「访谈」「短视频」。</div>
+    </div>
+  </section>
+
+  <section id="workflow" aria-labelledby="workflowTitle" style="background:#f0f8f6;border-block:1px solid #d6ece7">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">工作流程</div>
+        <h2 id="workflowTitle">从导入到导出的四步，全程不超过十分钟</h2>
+        <p>流程设计的原则是“一步一确认”。每一步都能看到上一步留下的问题清单，改完再往下走，避免返工。</p>
+      </div>
+
+      <div class="grid grid-2" style="align-items:center">
+        <div class="grid" style="gap:1rem">
+          <article class="card">
+            <div class="k">STEP 1</div>
+            <h3>导入与编码检测</h3>
+            <p>拖入 SRT、VTT 或 ASS 文件，工具自动识别编码与时间码格式。旧文件乱码会当场提示，转码后再进入编辑，避免后续反复返工。</p>
+          </article>
+          <article class="card">
+            <div class="k">STEP 2</div>
+            <h3>一区摹写与切分</h3>
+            <p>播放时生成字幕行，长句自动拆分为两行，切点按呼吸停顿吸附。完成后再进入校对，不必一边打字一边纠格式。</p>
+          </article>
+          <article class="card">
+            <div class="k">STEP 3</div>
+            <h3>二区校对与规范检查</h3>
+            <p>时间轴批量平移或拉伸，标点与术语一次性检查。问题清单可逐条跳转，处理完一条就标记一条，进度一目了然。</p>
+          </article>
+          <article class="card">
+            <div class="k">STEP 4</div>
+            <h3>三区套样式并导出</h3>
+            <p>选择横屏或竖屏方案，导出前预览三行画面效果。确认后导出目标格式，或直接复制时间轴文本交给下游环节。</p>
+          </article>
+        </div>
+        <figure style="margin:0">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=70"
+               alt="工作台上并排的屏幕正在处理中文字幕时间轴校对任务" width="800" height="533" loading="lazy"
+               style="border-radius:16px;box-shadow:var(--shadow)">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="review" aria-labelledby="reviewTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">用户口碑</div>
+        <h2 id="reviewTitle">用过在线字幕校对的人怎么说</h2>
+        <p>以下评价来自长期使用字幕中文字摹在线中三区免费版的内容团队，涉及课程、访谈与短视频三类常见工作。</p>
+      </div>
+
+      <div class="grid grid-3">
+        <article class="review">
+          <div class="review-top">
+            <img class="avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=70" alt="课程内容负责人林女士的头像照片" width="120" height="120" loading="lazy">
+            <div>
+              <div class="review-name">林知遥</div>
+              <div class="review-meta">课程内容负责人 · 教育科技</div>
+            </div>
+          </div>
+          <p class="review-body">“以前一份四十分钟的课程字幕要两个人盯半天。现在三区分工，一个人摹写、一个人校对，术语表一锁定，错得最多的名词问题基本消失了。”</p>
+          <div class="review-actions">
+            <button class="mini-btn like-btn" data-count="26">👍 有用 <span>26</span></button>
+            <button class="mini-btn save-btn" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="review">
+          <div class="review-top">
+            <img class="avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=70" alt="访谈剪辑师周先生的工作头像照片" width="120" height="120" loading="lazy">
+            <div>
+              <div class="review-name">周砚舟</div>
+              <div class="review-meta">剪辑师 · 纪录片团队</div>
+            </div>
+          </div>
+          <p class="review-body">“长访谈最怕时间轴串行，合并片段时互相覆盖。这套工具的分段机制让我能把两小时素材拆成六段分头处理，合起来干干净净。”</p>
+          <div class="review-actions">
+            <button class="mini-btn like-btn" data-count="41">👍 有用 <span>41</span></button>
+            <button class="mini-btn save-btn" aria-pressed="false">☆ 收藏</button>
+            <button class="mini-btn copy-btn" data-copy="https://example.com/review-2">🔗 复制链接</button>
+          </div>
+        </article>
+
+        <article class="review">
+          <div class="review-top">
+            <img class="avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=70" alt="短视频运营团队负责人苏女士的头像照片" width="120" height="120" loading="lazy">
+            <div>
+              <div class="review-name">苏可盈</div>
+              <div class="review-meta">运营负责人 · 短视频矩阵</div>
+            </div>
+          </div>
+          <p class="review-body">“竖屏样式方案是我的刚需。以前每拍一条都要重新调字幕位置，现在直接套预设，安全区参考线很直观，省下来的时间都能多剪两条。”</p>
+          <div class="review-actions">
+            <button class="mini-btn like-btn" data-count="18">👍 有用 <span>18</span></button>
+            <button class="mini-btn save-btn" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle" style="background:#eef4ff;border-top:1px solid #dce7fb">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">常见问题</div>
+        <h2 id="faqTitle">关于字幕中文字摹在线中三区免费版的解答</h2>
+        <p>把最常被问到的问题集中放在这里，涉及费用、格式、协作与隐私四个方面。</p>
+      </div>
+
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">免费版有没有功能限制？<span class="plus">+</span></button>
+          <div class="faq-a">免费版覆盖完整的摹写、校对与样式区功能，模板样式与常用格式导出都可以使用。配额主要作用于云端同步与团队席位，超出一人协作时可选择升级，编辑能力本身不打折扣。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">支持哪些字幕格式导入与导出？<span class="plus">+</span></button>
+          <div class="faq-a">支持 SRT、VTT、ASS 三种常用格式的双向转换，时间码精度保留到毫秒。导入时会自动检测编码，遇到 GB 系列编码的老文件会提示转换为 UTF-8，避免中文字幕出现乱码。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">三区同时编辑会不会互相覆盖？<span class="plus">+</span></button>
+          <div class="faq-a">三区共享同一份字幕数据，修改按行级加锁。同一行被一人选中后，另一侧的对应行会显示占用提示，其余行仍可正常编辑，冲突概率很低。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">在线字幕校对时，数据安全怎么保障？<span class="plus">+</span></button>
+          <div class="faq-a">上传的字幕文件默认保存在当前会话中，退出后自动清理。需要跨设备接着改时才会启用云端草稿，并且可以随时手动删除。传输通道全程加密。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">移动端能用吗？<span class="plus">+</span></button>
+          <div class="faq-a">可以，页面采用移动优先的自适应布局。手机上适合做一轮快速校对与批注，长文摹写仍建议在宽屏设备上完成，配合悬浮键盘更顺手。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>字幕中文字摹在线中三区免费版</h3>
+        <p style="font-size:.9rem;color:#9db4d2;max-width:38ch">在线字幕校对与中文字幕编辑工具，三区并行工作，浏览器即开即用，导出一份干净的字幕文件。</p>
+      </div>
+      <div>
+        <h3>快速入口</h3>
+        <ul>
+          <li><a href="#feature">核心能力</a></li>
+          <li><a href="#zone">三区工作台</a></li>
+          <li><a href="#workflow">校对流程</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>适用内容</h3>
+        <ul>
+          <li><a href="#cases">线上课程</a></li>
+          <li><a href="#cases">长访谈</a></li>
+          <li><a href="#cases">竖屏短视频</a></li>
+          <li><a href="#cases">影视双语</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>支持</h3>
+        <ul>
+          <li><a href="#faq">格式与编码</a></li>
+          <li><a href="#faq">协作与权限</a></li>
+          <li><a href="#faq">数据安全</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 字幕中文字摹在线中三区免费版 · 保留所有权利</span>
+      <span>页面更新于 2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="back-top" id="backTop" aria-label="回到顶部" title="回到顶部">↑</button>
+
+<div class="modal-mask" id="modalMask">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h3 id="modalTitle">提示</h3>
+    <p id="modalText">操作已完成。</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="modalClose" type="button">知道了</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 1. 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var navMenu = document.getElementById('navMenu');
+  navToggle.addEventListener('click', function(){
+    var open = navMenu.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '菜单 ✕' : '菜单 ☰';
+  });
+  navMenu.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navMenu.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '菜单 ☰';
+    }
+  });
+
+  /* 导航当前项高亮 */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('[data-nav]'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function updateActive(){
+    var pos = window.scrollY + 140, idx = -1;
+    sections.forEach(function(sec,i){ if(sec && sec.offsetTop <= pos) idx = i; });
+    navLinks.forEach(function(a,i){
+      if(i === idx){ a.setAttribute('aria-current','true'); }
+      else { a.removeAttribute('aria-current'); }
+    });
+  }
+  window.addEventListener('scroll', updateActive, {passive:true});
+  updateActive();
+
+  /* 2. 三区切换 */
+  var zoneBtns = Array.prototype.slice.call(document.querySelectorAll('[data-zone]'));
+  var zonePanels = Array.prototype.slice.call(document.querySelectorAll('.zone-panel'));
+  zoneBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      zoneBtns.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+      btn.setAttribute('aria-pressed','true');
+      zonePanels.forEach(function(p){ p.hidden = p.id !== btn.dataset.zone; });
+    });
+  });
+
+  /* 字幕行高亮 */
+  var lines = Array.prototype.slice.call(document.querySelectorAll('#previewBody .preview-line'));
+  lines.forEach(function(line){
+    line.addEventListener('click', function(){
+      lines.forEach(function(l){ l.classList.remove('active'); });
+      line.classList.add('active');
+    });
+  });
+
+  /* 3. 场景筛选 + 搜索过滤 */
+  var caseCards = Array.prototype.slice.call(document.querySelectorAll('.case-card'));
+  var tagBtns = Array.prototype.slice.call(document.querySelectorAll('[data-tag]'));
+  var searchInput = document.getElementById('caseSearch');
+  var searchBtn = document.getElementById('caseSearchBtn');
+  var emptyTip = document.getElementById('emptyTip');
+  var currentTag = 'all';
+
+  function applyFilter(){
+    var kw = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    caseCards.forEach(function(card){
+      var tagOk = currentTag === 'all' || (card.dataset.tags || '').indexOf(currentTag) !== -1;
+      var kwOk = !kw || (card.dataset.title || '').toLowerCase().indexOf(kw) !== -1 ||
+                        card.textContent.toLowerCase().indexOf(kw) !== -1;
+      var show = tagOk && kwOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyTip.classList.toggle('show', visible === 0);
+  }
+  tagBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      currentTag = btn.dataset.tag;
+      tagBtns.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+      btn.setAttribute('aria-pressed','true');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+  searchBtn.addEventListener('click', applyFilter);
+  searchInput.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); applyFilter(); } });
+
+  /* 4. 点赞、收藏、复制 */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  document.addEventListener('click', function(e){
+    var likeBtn = e.target.closest('.like-btn');
+    if(likeBtn){
+      var span = likeBtn.querySelector('span');
+      var num = parseInt(likeBtn.dataset.count, 10) || 0;
+      if(likeBtn.classList.contains('liked')){
+        likeBtn.classList.remove('liked');
+        likeBtn.dataset.count = String(num - 1);
+        span.textContent = num - 1;
+      } else {
+        likeBtn.classList.add('liked');
+        likeBtn.dataset.count = String(num + 1);
+        span.textContent = num + 1;
+        showToast('已标记为有用，感谢你的反馈');
+      }
+      return;
+    }
+    var saveBtn = e.target.closest('.save-btn');
+    if(saveBtn){
+      var on = !saveBtn.classList.contains('saved');
+      saveBtn.classList.toggle('saved', on);
+      saveBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      saveBtn.textContent = on ? '★ 已收藏' : '☆ 收藏';
+      showToast(on ? '已加入收藏列表' : '已取消收藏');
+      return;
+    }
+    var copyBtn = e.target.closest('.copy-btn');
+    if(copyBtn){
+      var url = copyBtn.dataset.copy || location.href;
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){
+          copyBtn.classList.add('copied');
+          copyBtn.textContent = '✓ 已复制';
+          showToast('链接已复制到剪贴板');
+          setTimeout(function(){
+            copyBtn.classList.remove('copied');
+            copyBtn.textContent = '🔗 复制链接';
+          }, 2000);
+        }).catch(function(){ showToast('复制失败，请手动复制地址栏链接'); });
+      } else {
+        showToast('当前环境不支持自动复制，请手动复制：' + url);
+      }
+      return;
+    }
+  });
+
+  /* 5. FAQ 展开折叠 */
+  var faqQs = Array.prototype.slice.call(document.querySelectorAll('.faq-q'));
+  faqQs.forEach(function(q){
+    q.addEventListener('click', function(){
+      var expanded = q.getAttribute('aria-expanded') === 'true';
+      q.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      var panel = q.nextElementSibling;
+      panel.classList.toggle('open', !expanded);
+    });
+  });
+
+  /* 6. 回到顶部 */
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    backTop.classList.toggle('show', window.scrollY > 500);
+  }, {passive:true});
+  backTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 7. 弹窗（举报/投稿等入口） */
+  var modalMask = document.getElementById('modalMask');
+  var modalTitle = document.getElementById('modalTitle');
+  var modalText = document.getElementById('modalText');
+  var modalClose = document.getElementById('modalClose');
+  function openModal(title, text){
+    modalTitle.textContent = title;
+    modalText.textContent = text;
+    modalMask.classList.add('show');
+    modalClose.focus();
+  }
+  function closeModal(){ modalMask.classList.remove('show'); }
+  modalClose.addEventListener('click', closeModal);
+  modalMask.addEventListener('click', function(e){ if(e.target === modalMask) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+
+  /* 英雄区按钮联动 */
+  document.querySelectorAll('.hero-actions a[href="#zone"]').forEach(function(a){
+    a.addEventListener('click', function(){
+      setTimeout(function(){ showToast('已定位到三区工作台'); }, 400);
+    });
+  });
+  document.querySelectorAll('.hero-actions a[href="#workflow"]').forEach(function(a){
+    a.addEventListener('click', function(){
+      setTimeout(function(){ showToast('已定位到校对流程'); }, 400);
+    });
+  });
+})();
+</script>
+</body>
+</html>
